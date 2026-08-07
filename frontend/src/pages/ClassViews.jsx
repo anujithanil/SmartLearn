@@ -55,47 +55,37 @@ function ClassView() {
 
     return (
 
-        <div className="min-h-screen bg-slate-50">
-
-            {/* Header */}
-
-            <div className="border-b border-blue-100 bg-white py-10 shadow-sm">
-
-                <div className="max-w-7xl mx-auto px-6">
-
-                    <h1 className="text-4xl font-semibold tracking-tight text-slate-900">
+        <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(176,237,249,0.35),_transparent_45%),linear-gradient(135deg,_#f8fdff_0%,_#eef9fc_100%)]">
+            <div className="border-b border-[#B0EDF9]/80 bg-white/80 py-10 shadow-[0_14px_40px_-26px_rgba(4,52,76,0.35)] backdrop-blur-sm">
+                <div className="mx-auto max-w-7xl px-6">
+                    <h1 className="text-4xl font-semibold tracking-tight text-[#04344C]">
                         {classroom?.name}
                     </h1>
 
-                    <p className="mt-2 text-sm text-slate-500">
+                    <p className="mt-2 text-sm text-[#5b8092]">
                         By {classroom?.teacher_name}
                     </p>
-
                 </div>
-
             </div>
 
-            {/* Lecture List */}
-
-            <div className="max-w-7xl mx-auto px-6 py-10">
-            <div className="flex justify-between items-center mb-6">
-                <h2 className="mb-8 text-2xl font-semibold text-slate-900">
-                    Lectures
-                </h2>
-                {role==="teacher" && (
-                    <div className="flex gap-4">
-
-                 <button onClick={() => navigate(`/classrooms/${id}/report`)} className="rounded-lg bg-slate-800 px-5 py-2 font-medium text-white transition hover:bg-slate-900">
-                    Report
-                </button>     
-                <button
-                    onClick={()=>setShowModal(true)}
-                    className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-[0_10px_20px_-10px_rgba(37,99,235,0.45)] transition hover:bg-blue-700"
-                >
-                    +
-                </button>
-                </div>
-                )}
+            <div className="mx-auto max-w-7xl px-6 py-10">
+                <div className="mb-6 flex items-center justify-between">
+                    <h2 className="text-2xl font-semibold text-[#04344C]">
+                        Lectures
+                    </h2>
+                    {role === "teacher" && (
+                        <div className="flex gap-4">
+                            <button onClick={() => navigate(`/classrooms/${id}/report`)} className="rounded-lg bg-[#0d607a] px-5 py-2 font-medium text-white transition hover:bg-[#0b4f61]">
+                                Report
+                            </button>
+                            <button
+                                onClick={() => setShowModal(true)}
+                                className="flex h-12 w-12 items-center justify-center rounded-full bg-[#04344C] text-white shadow-[0_10px_24px_-12px_rgba(4,52,76,0.45)] transition hover:bg-[#0a5876]"
+                            >
+                                +
+                            </button>
+                        </div>
+                    )}
                 </div>
 
                 <div className="grid gap-7">

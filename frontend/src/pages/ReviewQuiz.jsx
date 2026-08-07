@@ -24,11 +24,9 @@ function ReviewQuiz() {
 
     return (
 
-        <div className="mx-auto max-w-5xl bg-slate-50 py-10 px-4">
-
-            <div className="mb-8 rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm">
-
-                <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
+        <div className="mx-auto max-w-5xl bg-[radial-gradient(circle_at_top_left,_rgba(176,237,249,0.35),_transparent_45%),linear-gradient(135deg,_#f8fdff_0%,_#eef9fc_100%)] px-4 py-10">
+            <div className="mb-8 rounded-[24px] border border-[#B0EDF9]/80 bg-white/90 p-6 shadow-[0_16px_40px_-24px_rgba(4,52,76,0.35)]">
+                <h1 className="text-3xl font-semibold tracking-tight text-[#04344C]">
 
                     Quiz Review
 
@@ -66,7 +64,7 @@ function ReviewQuiz() {
 
                     <div
                         key={q.id}
-                        className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm"
+                        className="rounded-[24px] border border-[#B0EDF9]/80 bg-white/90 p-6 shadow-[0_16px_40px_-24px_rgba(4,52,76,0.35)]"
                     >
 
                         <h2 className="font-semibold text-lg">

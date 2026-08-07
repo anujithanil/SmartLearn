@@ -13,8 +13,7 @@ import ReportsPage from "./pages/ReportsPage";
 
 function App() {
   return (
-    <div className="App">
-      
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(176,237,249,0.35),_transparent_45%),linear-gradient(135deg,_#f8fdff_0%,_#eef9fc_100%)]">
       <Routes>
         <Route path="/register" element={<Register />} />
         <Route path="/" element={<Login />} />

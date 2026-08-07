@@ -49,28 +49,21 @@ function UploadLectureModal({ isOpen, onClose, courseId, onUploadSuccess }) {
     };
 
     return (
-
-        <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
-
-            <div className="bg-white rounded-2xl shadow-2xl w-[500px] p-8 animate-in fade-in zoom-in">
-
-                <div className="flex justify-between items-center mb-6">
-
-                    <h2 className="text-2xl font-bold">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+            <div className="w-[500px] rounded-[28px] border border-[#B0EDF9]/80 bg-white p-8 shadow-[0_24px_60px_-24px_rgba(4,52,76,0.4)]">
+                <div className="mb-6 flex items-center justify-between">
+                    <h2 className="text-2xl font-bold text-[#04344C]">
                         Upload Lecture
                     </h2>
 
-                    <button onClick={onClose}>
+                    <button onClick={onClose} className="rounded-full bg-[#eafcff] p-2 text-[#04344C]">
                         <X />
                     </button>
-
                 </div>
 
                 <div className="space-y-5">
-
                     <div>
-
-                        <label className="block mb-2 font-semibold">
+                        <label className="mb-2 block font-semibold text-[#04344C]">
                             Lecture Title
                         </label>
 
@@ -78,15 +71,13 @@ function UploadLectureModal({ isOpen, onClose, courseId, onUploadSuccess }) {
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            className="w-full border rounded-xl p-3"
+                            className="w-full rounded-xl border border-[#B0EDF9] bg-[#f7fcfe] p-3 text-[#04344C] outline-none ring-0"
                             placeholder="Enter lecture title"
                         />
-
                     </div>
 
                     <div>
-
-                        <label className="block mb-2 font-semibold">
+                        <label className="mb-2 block font-semibold text-[#04344C]">
                             Upload Video
                         </label>
 
@@ -94,28 +85,21 @@ function UploadLectureModal({ isOpen, onClose, courseId, onUploadSuccess }) {
                             type="file"
                             accept="video/*"
                             onChange={(e) => setVideoFile(e.target.files[0])}
+                            className="block w-full rounded-xl border border-dashed border-[#B0EDF9] bg-[#f7fcfe] p-3 text-sm text-[#5b8092]"
                         />
-
                     </div>
 
                     <button
                         disabled={loading}
                         onClick={handleUpload}
-                        className="w-full bg-violet-600 hover:bg-violet-700 text-white rounded-xl py-3 flex justify-center gap-2"
+                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#04344C] py-3 font-semibold text-white transition hover:bg-[#0a5876]"
                     >
-
                         <Upload />
-
                         {loading ? "Uploading..." : "Upload Lecture"}
-
                     </button>
-
                 </div>
-
             </div>
-
         </div>
-
     );
 
 }

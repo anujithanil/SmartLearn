@@ -112,11 +112,9 @@ function StudentQuiz() {
 
     return(
 
-        <div className="min-h-screen bg-slate-50">
-
-            <div className="max-w-5xl mx-auto py-10">
-
-                <h1 className="mb-8 text-3xl font-semibold tracking-tight text-slate-900">
+        <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(176,237,249,0.35),_transparent_45%),linear-gradient(135deg,_#f8fdff_0%,_#eef9fc_100%)]">
+            <div className="mx-auto max-w-5xl py-10">
+                <h1 className="mb-8 text-3xl font-semibold tracking-tight text-[#04344C]">
 
                     {quiz.lecture_title}
 
@@ -166,7 +164,7 @@ function StudentQuiz() {
 
                         onClick={handleSubmit}
 
-                        className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-[0_10px_20px_-10px_rgba(37,99,235,0.45)] transition hover:bg-blue-700"
+                        className="rounded-xl bg-[#04344C] px-6 py-3 font-semibold text-white shadow-[0_10px_24px_-12px_rgba(4,52,76,0.45)] transition hover:bg-[#0a5876]"
 
                     >
 

@@ -97,63 +97,45 @@ function Dashboard() {
       console.error(err);
     }
   };
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    window.location.href = "/";
+  }
 
   return (
-    <div className="min-h-screen bg-slate-50">
-
-      {/* NAVBAR */}
-
-      <nav className="border-b border-blue-100 bg-white shadow-[0_12px_30px_-20px_rgba(37,99,235,0.35)]">
-
-        <div className="max-w-7xl mx-auto px-8 py-5 flex justify-between items-center">
-
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(176,237,249,0.35),_transparent_45%),linear-gradient(135deg,_#f8fdff_0%,_#eef9fc_100%)]">
+      <nav className="border-b border-[#B0EDF9]/80 bg-white/80 backdrop-blur-sm shadow-[0_14px_40px_-26px_rgba(4,52,76,0.35)]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-5">
           <div>
-
-            <h1 className="text-3xl font-semibold uppercase tracking-[0.3em] text-blue-700">
-            SmartLearn
-        </h1>
-
-            <p className="text-slate-500 text-sm">
+            <h1 className="text-3xl font-semibold uppercase tracking-[0.3em] text-[#04344C]">
+              SmartLearn
+            </h1>
+            <p className="text-sm text-[#5b8092]">
               Learn. Teach. Grow.
             </p>
-
           </div>
 
           <div className="flex items-center gap-4">
-
-            <div className="text-right">
-
-              <p className="font-semibold text-slate-700">
-                Welcome Back
-              </p>
-            </div>
-
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-xl text-white shadow-md">
-              👤
-            </div>
-
+            <button
+              onClick={handleLogout}
+              className="rounded-lg bg-[#04344C] px-4 py-2 text-white transition hover:bg-[#0a5876]"
+            >
+              Logout
+            </button>
           </div>
-
         </div>
-
       </nav>
 
-      <div className="max-w-7xl mx-auto p-8">
-
-        <div className="flex justify-between items-center mb-8">
-
+      <div className="mx-auto max-w-7xl p-8">
+        <div className="mb-8 flex items-center justify-between">
           <div>
-
-            <h2 className="text-4xl font-semibold tracking-tight text-slate-900">
+            <h2 className="text-4xl font-semibold tracking-tight text-[#04344C]">
               Dashboard
             </h2>
-
-            <p className="text-slate-500 mt-2">
+            <p className="mt-2 text-[#5b8092]">
               Manage your classes and monitor your learning progress.
             </p>
-
           </div>
-
         </div>
 
         {/* STATS */}
@@ -190,35 +172,31 @@ function Dashboard() {
 
         {/* MY CLASSES */}
 
-        <div className="mt-12 flex justify-between items-center">
-
-          <h2 className="text-3xl font-bold text-slate-800">
+        <div className="mt-12 flex items-center justify-between">
+          <h2 className="text-3xl font-bold text-[#04344C]">
             My Classes
           </h2>
 
           <button
             onClick={() => setCreateClassModalOpen(true)}
-            className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-[0_10px_20px_-10px_rgba(37,99,235,0.45)] transition hover:bg-blue-700 hover:shadow-[0_12px_24px_-10px_rgba(37,99,235,0.55)]"
+            className="rounded-xl bg-[#04344C] px-6 py-3 font-semibold text-white shadow-[0_10px_24px_-12px_rgba(4,52,76,0.45)] transition hover:bg-[#0a5876]"
           >
             + Create Class
           </button>
-
         </div>
 
         <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-6 mt-6">
 
           {myClasses.length === 0 ? (
 
-            <div className="col-span-full rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
-
-              <h3 className="text-xl font-semibold">
+            <div className="col-span-full rounded-[24px] border border-[#B0EDF9]/80 bg-white/90 p-10 text-center shadow-[0_16px_40px_-24px_rgba(4,52,76,0.35)]">
+              <h3 className="text-xl font-semibold text-[#04344C]">
                 No classes created
               </h3>
 
-              <p className="text-gray-500 mt-2">
+              <p className="mt-2 text-[#5b8092]">
                 Click "Create Class" to get started.
               </p>
-
             </div>
 
           ) : (
@@ -238,35 +216,31 @@ function Dashboard() {
         </div>
                 {/* JOINED CLASSES */}
 
-        <div className="mt-16 flex justify-between items-center">
-
-          <h2 className="text-3xl font-bold text-slate-800">
+        <div className="mt-16 flex items-center justify-between">
+          <h2 className="text-3xl font-bold text-[#04344C]">
             Joined Classes
           </h2>
 
           <button
             onClick={() => setJoinClassModalOpen(true)}
-            className="rounded-xl bg-slate-800 px-6 py-3 font-semibold text-white shadow-[0_10px_20px_-10px_rgba(15,23,42,0.35)] transition hover:bg-slate-900"
+            className="rounded-xl bg-[#0d607a] px-6 py-3 font-semibold text-white shadow-[0_10px_24px_-12px_rgba(4,52,76,0.45)] transition hover:bg-[#0b4f61]"
           >
             + Join Class
           </button>
-
         </div>
 
         <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-6 mt-6">
 
           {joinedClasses.length === 0 ? (
 
-            <div className="col-span-full rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
-
-              <h3 className="text-xl font-semibold">
+            <div className="col-span-full rounded-[24px] border border-[#B0EDF9]/80 bg-white/90 p-10 text-center shadow-[0_16px_40px_-24px_rgba(4,52,76,0.35)]">
+              <h3 className="text-xl font-semibold text-[#04344C]">
                 You haven't joined any classes yet.
               </h3>
 
-              <p className="text-gray-500 mt-2">
+              <p className="mt-2 text-[#5b8092]">
                 Join a class using its class code.
               </p>
-
             </div>
 
           ) : (
@@ -290,15 +264,13 @@ function Dashboard() {
 
       {createClassModalOpen && (
 
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-
-          <div className="w-105 rounded-3xl bg-white p-8 shadow-2xl animate-[fadeIn_.2s_ease]">
-
-            <h2 className="text-2xl font-bold text-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+          <div className="w-105 rounded-[28px] border border-[#B0EDF9]/80 bg-white p-8 shadow-[0_24px_60px_-24px_rgba(4,52,76,0.4)]">
+            <h2 className="text-2xl font-bold text-[#04344C]">
               Create New Class
             </h2>
 
-            <p className="text-gray-500 mt-2">
+            <p className="mt-2 text-[#5b8092]">
               Give your classroom a meaningful name.
             </p>
 
@@ -307,32 +279,28 @@ function Dashboard() {
               placeholder="e.g. Data Structures"
               value={className}
               onChange={(e) => setClassName(e.target.value)}
-              className="mt-6 w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none"
+              className="mt-6 w-full rounded-xl border border-[#B0EDF9] bg-[#f7fcfe] px-4 py-3 text-[#04344C] outline-none"
             />
 
-            <div className="flex justify-end gap-3 mt-8">
-
+            <div className="mt-8 flex justify-end gap-3">
               <button
                 onClick={() => {
                   setCreateClassModalOpen(false);
                   setClassName("");
                 }}
-                className="px-5 py-2 rounded-xl bg-gray-200 hover:bg-gray-300 transition"
+                className="rounded-xl bg-[#eafcff] px-5 py-2 text-[#04344C] transition hover:bg-[#d7f8ff]"
               >
                 Cancel
               </button>
 
               <button
                 onClick={createClass}
-                className="rounded-xl bg-blue-600 px-6 py-2 font-semibold text-white transition hover:bg-blue-700"
+                className="rounded-xl bg-[#04344C] px-6 py-2 font-semibold text-white transition hover:bg-[#0a5876]"
               >
                 Create
               </button>
-
             </div>
-
           </div>
-
         </div>
 
       )}
@@ -341,15 +309,13 @@ function Dashboard() {
 
       {joinClassModalOpen && (
 
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-
-          <div className="w-105 rounded-3xl bg-white p-8 shadow-2xl">
-
-            <h2 className="text-2xl font-bold text-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+          <div className="w-105 rounded-[28px] border border-[#B0EDF9]/80 bg-white p-8 shadow-[0_24px_60px_-24px_rgba(4,52,76,0.4)]">
+            <h2 className="text-2xl font-bold text-[#04344C]">
               Join a Class
             </h2>
 
-            <p className="text-gray-500 mt-2">
+            <p className="mt-2 text-[#5b8092]">
               Enter the class code provided by your teacher.
             </p>
 
@@ -358,24 +324,23 @@ function Dashboard() {
               placeholder="Class Code"
               value={classCode}
               onChange={(e) => setClassCode(e.target.value)}
-              className="mt-6 w-full border border-gray-300 rounded-xl px-4 py-3 uppercase tracking-widest text-center font-semibold focus:ring-2 focus:ring-emerald-500 outline-none"
+              className="mt-6 w-full rounded-xl border border-[#B0EDF9] bg-[#f7fcfe] px-4 py-3 text-center font-semibold uppercase tracking-[0.3em] text-[#04344C] outline-none"
             />
 
-            <div className="flex justify-end gap-3 mt-8">
-
+            <div className="mt-8 flex justify-end gap-3">
               <button
                 onClick={() => {
                   setJoinClassModalOpen(false);
                   setClassCode("");
                 }}
-                className="px-5 py-2 rounded-xl bg-gray-200 hover:bg-gray-300 transition"
+                className="rounded-xl bg-[#eafcff] px-5 py-2 text-[#04344C] transition hover:bg-[#d7f8ff]"
               >
                 Cancel
               </button>
 
               <button
                 onClick={joinClass}
-                className="rounded-xl bg-slate-800 px-6 py-2 font-semibold text-white transition hover:bg-slate-900"
+                className="rounded-xl bg-[#0d607a] px-6 py-2 font-semibold text-white transition hover:bg-[#0b4f61]"
               >
                 Join
               </button>

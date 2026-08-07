@@ -156,17 +156,17 @@ function ManageQuiz() {
   };
 
   if (loading) {
-    return <div className="min-h-screen bg-slate-50 p-10 text-slate-600">Loading quiz manager...</div>;
+    return <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(176,237,249,0.35),_transparent_45%),linear-gradient(135deg,_#f8fdff_0%,_#eef9fc_100%)] p-10 text-[#5b8092]">Loading quiz manager...</div>;
   }
 
   if (error) {
     return (
-      <div className="min-h-screen bg-slate-50 p-10">
-        <div className="mx-auto max-w-4xl rounded-[24px] border border-slate-200 bg-white p-8 shadow-sm">
-          <h1 className="mb-4 text-2xl font-semibold text-slate-900">Manage Quiz</h1>
+      <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(176,237,249,0.35),_transparent_45%),linear-gradient(135deg,_#f8fdff_0%,_#eef9fc_100%)] p-10">
+        <div className="mx-auto max-w-4xl rounded-[24px] border border-[#B0EDF9]/80 bg-white/90 p-8 shadow-[0_16px_40px_-24px_rgba(4,52,76,0.35)]">
+          <h1 className="mb-4 text-2xl font-semibold text-[#04344C]">Manage Quiz</h1>
           <p className="text-red-600">{error}</p>
           <button
-            className="mt-6 rounded-lg bg-blue-600 px-5 py-2 text-white transition hover:bg-blue-700"
+            className="mt-6 rounded-lg bg-[#04344C] px-5 py-2 text-white transition hover:bg-[#0a5876]"
             onClick={() => fetchQuiz()}
           >
             Retry
@@ -177,30 +177,30 @@ function ManageQuiz() {
   }
 
   if (!quiz) {
-    return <div className="min-h-screen bg-slate-50 p-10 text-slate-600">Quiz not found.</div>;
+    return <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(176,237,249,0.35),_transparent_45%),linear-gradient(135deg,_#f8fdff_0%,_#eef9fc_100%)] p-10 text-[#5b8092]">Quiz not found.</div>;
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 py-10">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(176,237,249,0.35),_transparent_45%),linear-gradient(135deg,_#f8fdff_0%,_#eef9fc_100%)] py-10">
+      <div className="mx-auto max-w-6xl px-4">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-slate-900">Manage Quiz</h1>
-            <p className="mt-1 text-sm text-gray-500">
+            <h1 className="text-3xl font-semibold tracking-tight text-[#04344C]">Manage Quiz</h1>
+            <p className="mt-1 text-sm text-[#5b8092]">
               Quiz contains {quiz.questions.length} questions.
             </p>
           </div>
           <div className="flex gap-3">
             <button
               onClick={() => navigate(-1)}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-slate-700 transition hover:bg-slate-50"
+              className="rounded-lg border border-[#B0EDF9] bg-white px-4 py-2 text-[#04344C] transition hover:bg-[#f7fcfe]"
             >
               Back
             </button>
             <button
               onClick={handleGenerateQuestions}
               disabled={generatingQuestions}
-              className="rounded-lg bg-blue-600 px-6 py-3 text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
+              className="rounded-lg bg-[#04344C] px-6 py-3 text-white transition hover:bg-[#0a5876] disabled:cursor-not-allowed disabled:bg-[#8fcfd9]"
             >
               {generatingQuestions ? "Generating..." : "Generate"}
             </button>
@@ -215,14 +215,14 @@ function ManageQuiz() {
         </div>
 
         {quiz.locked && (
-          <div className="mb-6 rounded-xl border border-yellow-300 bg-yellow-50 p-4 text-yellow-900">
+          <div className="mb-6 rounded-xl border border-[#B0EDF9] bg-[#f2fcff] p-4 text-[#04344C]">
             This quiz is locked because at least one student has submitted it. Editing is disabled.
           </div>
         )}
 
         <div className="space-y-6">
           {quiz.questions.map((question, index) => (
-            <div key={question.id} className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm">
+            <div key={question.id} className="rounded-[24px] border border-[#B0EDF9]/80 bg-white/90 p-6 shadow-[0_16px_40px_-24px_rgba(4,52,76,0.35)]">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <h2 className="text-xl font-semibold">Question {index + 1}</h2>
@@ -231,14 +231,14 @@ function ManageQuiz() {
                   <button
                     disabled={quiz.locked}
                     onClick={() => handleSaveQuestion(question.id)}
-                    className="rounded-lg bg-blue-600 px-4 py-2 text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
+                    className="rounded-lg bg-[#04344C] px-4 py-2 text-white transition hover:bg-[#0a5876] disabled:cursor-not-allowed disabled:bg-[#8fcfd9]"
                   >
                     {savingQuestionId === question.id ? "Saving..." : "Save"}
                   </button>
                   <button
                     disabled={quiz.locked}
                     onClick={() => handleDeleteQuestion(question.id)}
-                    className="rounded-lg bg-slate-800 px-4 py-2 text-white transition hover:bg-slate-900 disabled:cursor-not-allowed disabled:bg-slate-300"
+                    className="rounded-lg bg-[#0d607a] px-4 py-2 text-white transition hover:bg-[#0b4f61] disabled:cursor-not-allowed disabled:bg-slate-300"
                   >
                     {deletingQuestionId === question.id ? "Deleting..." : "Delete"}
                   </button>
@@ -318,8 +318,8 @@ function ManageQuiz() {
           ))}
         </div>
 
-        <div className="mt-10 rounded-2xl bg-white p-6 shadow-sm">
-          <h2 className="text-2xl font-semibold">Add a new question</h2>
+        <div className="mt-10 rounded-[24px] border border-[#B0EDF9]/80 bg-white/90 p-6 shadow-[0_16px_40px_-24px_rgba(4,52,76,0.35)]">
+          <h2 className="text-2xl font-semibold text-[#04344C]">Add a new question</h2>
           <div className="mt-5 grid gap-4 lg:grid-cols-2">
             <div className="lg:col-span-2">
               <label className="block text-sm font-medium text-slate-700">Question text</label>
@@ -381,14 +381,14 @@ function ManageQuiz() {
             </div>
           </div>
           <div className="mt-5 flex gap-3">
-            <button onClick={handleAddQuestion} className="rounded-lg bg-indigo-600 px-6 py-3 text-white hover:bg-indigo-700">
+            <button onClick={handleAddQuestion} className="rounded-lg bg-[#04344C] px-6 py-3 text-white hover:bg-[#0a5876]">
               Add Question
             </button>
             
             <button
               type="button"
               onClick={() => setNewQuestion(initialQuestionState)}
-              className="rounded-lg border border-slate-300 bg-white px-6 py-3 text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-[#B0EDF9] bg-white px-6 py-3 text-[#04344C] hover:bg-[#f7fcfe]"
             >
               Reset
             </button>

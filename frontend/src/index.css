@@ -1,1 +1,12 @@
-@import "tailwindcss"
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f4fbfe 0%, #e8f7fb 100%);
+  color: #04344C;
+}

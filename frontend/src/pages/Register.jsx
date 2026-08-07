@@ -22,88 +22,72 @@ function Register() {
     };
 
     return (
-        <div className="min-h-screen flex flex-col bg-white font-[Inter,_system-ui,_sans-serif]">
+        <div className="flex min-h-screen flex-col bg-[linear-gradient(135deg,_#f4fbfe_0%,_#e8f7fb_100%)]">
+            <header className="flex w-full items-center justify-center border-b border-[#B0EDF9] bg-white/80 px-6 py-6 sm:px-10">
+                <h1 className="text-3xl font-semibold uppercase tracking-[0.3em] text-[#04344C]">
+                    SmartLearn
+                </h1>
+            </header>
 
-    {/* Header */}
-    <header className="flex w-full items-center justify-center border-b border-blue-100 bg-white px-6 py-6 sm:px-10">
-        <h1 className="text-3xl font-semibold uppercase tracking-[0.3em] text-blue-700">
-            SmartLearn
-        </h1>
-    </header>
+            <div className="flex flex-1 items-center justify-center px-4 py-8">
+                <div className="w-full max-w-md rounded-[32px] border border-[#B0EDF9]/80 bg-white/90 p-8 shadow-[0_24px_70px_-30px_rgba(4,52,76,0.35)] backdrop-blur-sm">
+                    <div className="mb-8 text-center">
+                        <h2 className="text-3xl font-semibold tracking-tight text-[#04344C]">
+                            Create Account
+                        </h2>
+                        <p className="mt-2 text-sm text-[#5b8092]">
+                            Join SmartLearn and start learning today.
+                        </p>
+                    </div>
 
-    {/* Register Card */}
-    <div className="flex flex-1 items-center justify-center px-4 py-8">
-        <div className="w-full max-w-md rounded-[28px] border border-blue-100 bg-white p-8 shadow-[0_24px_60px_-28px_rgba(37,99,235,0.3)]">
+                    <div className="space-y-5">
+                        <div>
+                            <label htmlFor="username" className="mb-2 block text-sm font-medium text-[#04344C]">
+                                Username
+                            </label>
 
-            <div className="mb-8 text-center">
-                <h2 className="text-3xl font-semibold tracking-tight text-slate-900">
-                    Create Account
-                </h2>
-                <p className="mt-2 text-sm text-slate-500">
-                    Join SmartLearn and start learning today.
-                </p>
-            </div>
+                            <input
+                                type="text"
+                                id="username"
+                                placeholder="Choose a username"
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                className="w-full rounded-xl border border-[#B0EDF9] bg-[#f7fcfe] px-4 py-3.5 text-[#04344C] shadow-sm transition placeholder:text-[#7ea0ad] focus:border-[#04344C] focus:outline-none focus:ring-2 focus:ring-[#B0EDF9]"
+                            />
+                        </div>
 
-            <div className="space-y-5">
+                        <div>
+                            <label htmlFor="password" className="mb-2 block text-sm font-medium text-[#04344C]">
+                                Password
+                            </label>
 
-                <div>
-                    <label
-                        htmlFor="username"
-                        className="mb-2 block text-sm font-medium text-slate-700"
-                    >
-                        Username
-                    </label>
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Create a password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                className="w-full rounded-xl border border-[#B0EDF9] bg-[#f7fcfe] px-4 py-3.5 text-[#04344C] shadow-sm transition placeholder:text-[#7ea0ad] focus:border-[#04344C] focus:outline-none focus:ring-2 focus:ring-[#B0EDF9]"
+                            />
+                        </div>
 
-                    <input
-                        type="text"
-                        id="username"
-                        placeholder="Choose a username"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-700 shadow-sm transition placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:shadow-[0_0_0_3px_rgba(59,130,246,0.12)]"
-                    />
+                        <button
+                            onClick={handleRegister}
+                            className="w-full rounded-xl bg-[#04344C] py-3.5 font-semibold text-white shadow-[0_10px_24px_-12px_rgba(4,52,76,0.45)] transition-all duration-200 hover:bg-[#0a5876] active:scale-[0.98]"
+                        >
+                            Register
+                        </button>
+                    </div>
+
+                    <div className="mt-6 text-center text-sm text-[#5b8092]">
+                        Already have an account?{" "}
+                        <Link to="/" className="font-semibold text-[#04344C] underline-offset-2 transition-colors hover:text-[#0a5876] hover:underline">
+                            Login
+                        </Link>
+                    </div>
                 </div>
-
-                <div>
-                    <label
-                        htmlFor="password"
-                        className="mb-2 block text-sm font-medium text-slate-700"
-                    >
-                        Password
-                    </label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Create a password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-700 shadow-sm transition placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:shadow-[0_0_0_3px_rgba(59,130,246,0.12)]"
-                    />
-                </div>
-
-                <button
-                    onClick={handleRegister}
-                    className="w-full rounded-xl bg-blue-600 py-3.5 font-semibold text-white shadow-[0_10px_20px_-10px_rgba(37,99,235,0.45)] transition-all duration-200 hover:bg-blue-700 hover:shadow-[0_12px_24px_-10px_rgba(37,99,235,0.55)] active:scale-[0.98]"
-                >
-                    Register
-                </button>
-
             </div>
-
-            <div className="mt-6 text-center text-sm text-slate-500">
-                Already have an account?{" "}
-                <Link
-                    to="/"
-                    className="font-semibold text-blue-600 underline-offset-2 transition-colors hover:text-blue-700 hover:underline"
-                >
-                    Login
-                </Link>
-            </div>
-
         </div>
-    </div>
-</div>
     );
 }   
 export default Register   

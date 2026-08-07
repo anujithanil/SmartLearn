@@ -29,18 +29,17 @@ function Summary() {
     }, [id]);
 
     return (
-        <div className="min-h-screen bg-slate-100 px-4 py-10">
-            <div className="mx-auto max-w-4xl rounded-2xl bg-white p-8 shadow-sm">
-                <h1 className="text-3xl font-bold text-slate-900">Lecture Summary</h1>
-                <p className="mt-2 text-sm text-slate-500">Lecture ID: {id}</p>
-
-                {loading && <p className="mt-6 text-slate-600">Loading summary...</p>}
+        <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(176,237,249,0.35),_transparent_45%),linear-gradient(135deg,_#f8fdff_0%,_#eef9fc_100%)] px-4 py-10">
+            <div className="mx-auto max-w-4xl rounded-[28px] border border-[#B0EDF9]/80 bg-white/90 p-8 shadow-[0_16px_40px_-24px_rgba(4,52,76,0.35)] backdrop-blur-sm">
+                <h1 className="text-3xl font-bold text-[#04344C]">Lecture Summary</h1>
+                
+                {loading && <p className="mt-6 text-[#5b8092]">Loading summary...</p>}
 
                 {error && <p className="mt-6 text-red-600">{error}</p>}
 
                 {!loading && !error && (
-                    <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-6">
-                        <p className="whitespace-pre-line text-slate-700">{summary}</p>
+                    <div className="mt-6 rounded-xl border border-[#B0EDF9] bg-[#f7fcfe] p-6">
+                        <p className="whitespace-pre-line text-[#04344C]">{summary}</p>
                     </div>
                 )}
             </div>
